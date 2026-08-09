@@ -119,33 +119,45 @@ def test_create_pet_valid_pairwise(
     category_name,
     tag_name,
 ):
+
+    random_id = random.randint(1_000_000, 9_999_999)
+    random_category_id = random.randint(1, 1000)
+    random_tags_id = random.randint(1, 1000)
+
     payload = {
-        "name": name,
-        "status": status,
-        "photoUrls": [],
+        "id": random_id,
         "category": {
-            "id": 1,
+            "id": random_category_id,
             "name": category_name,
         },
+        "name": name,
+        "photoUrls": [
+            "https://example.com/dog.jpg",
+        ],
         "tags": [
             {
-                "id": 1,
+                "id": random_tags_id,
                 "name": tag_name,
             }
         ],
+        "status": status,
     }
 
-    response = pet_client.add_pet(payload)
+    try:
+        response = pet_client.add_pet(payload)
 
-    assert response.status_code == 200
+        assert response.status_code == 200
 
-    response_body = response.json()
+        response_body = response.json()
 
-    assert response_body["name"] == payload["name"]
-    assert response_body["status"] == payload["status"]
-    assert response_body["photoUrls"] == payload["photoUrls"]
-    assert response_body["category"] == payload["category"]
-    assert response_body["tags"] == payload["tags"]
+        assert response_body["name"] == payload["name"]
+        assert response_body["status"] == payload["status"]
+        assert response_body["photoUrls"] == payload["photoUrls"]
+        assert response_body["category"] == payload["category"]
+        assert response_body["tags"] == payload["tags"]
+
+    finally:
+        pet_client.delete_pet(random_id)
 
 @allure.epic("Petstore API")
 @allure.feature("Создание питомца негатив")
@@ -162,22 +174,32 @@ def test_create_pet_invalid(
     tag_name,
     expected_status,
 ):
+    random_id = random.randint(1_000_000, 9_999_999)
+    random_category_id = random.randint(1, 1000)
+    random_tags_id = random.randint(1, 1000)
+
     payload = {
-        "name": name,
-        "status": status,
-        "photoUrls": [],
+        "id": random_id,
         "category": {
-            "id": 1,
+            "id": random_category_id,
             "name": category_name,
         },
+        "name": name,
+        "photoUrls": [
+            "https://example.com/dog.jpg",
+        ],
         "tags": [
             {
-                "id": 1,
+                "id": random_tags_id,
                 "name": tag_name,
             }
         ],
+        "status": status,
     }
 
-    response = pet_client.add_pet(payload)
+    try:
+        response = pet_client.add_pet(payload)
 
-    assert response.status_code == expected_status
+        assert response.status_code == expected_status
+    finally:
+        pet_client.delete_pet(random_id)
