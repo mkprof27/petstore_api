@@ -1,0 +1,153 @@
+import pytest
+
+
+VALID_PET_PAIRWISE_CASES = [
+    pytest.param(
+        "Frenchie",
+        "available",
+        "Собаки",
+        "breed",
+        id="01-frenchie-available-sobaki-breed",
+    ),
+    pytest.param(
+        "Frenchie",
+        "pending",
+        "Doggie",
+        "dog breed",
+        id="02-frenchie-pending-doggie-dog-breed",
+    ),
+    pytest.param(
+        "Барсик",
+        "available",
+        "Doggie",
+        "Бродяга",
+        id="03-barsik-available-doggie-brodyaga",
+    ),
+    pytest.param(
+        "Барсик",
+        "pending",
+        "Собаки",
+        "Бродяга Бродяга",
+        id="04-barsik-pending-sobaki-brodyaga-space",
+    ),
+    pytest.param(
+        "Frenchie Fr",
+        "sold",
+        "Собаки",
+        "dog breed",
+        id="05-frenchie-space-sold-sobaki-dog-breed",
+    ),
+    pytest.param(
+        "Барсик Фр",
+        "sold",
+        "Doggie",
+        "breed",
+        id="06-barsik-space-sold-doggie-breed",
+    ),
+    pytest.param(
+        "Frenchie Fr",
+        "available",
+        "Doggie",
+        "Бродяга Бродяга",
+        id="07-frenchie-space-available-doggie-brodyaga-space",
+    ),
+    pytest.param(
+        "Барсик Фр",
+        "pending",
+        "Собаки",
+        "Бродяга",
+        id="08-barsik-space-pending-sobaki-brodyaga",
+    ),
+    pytest.param(
+        "Frenchie",
+        "sold",
+        "Собаки",
+        "Бродяга",
+        id="09-frenchie-sold-sobaki-brodyaga",
+    ),
+    pytest.param(
+        "Frenchie Fr",
+        "pending",
+        "Собаки",
+        "breed",
+        id="10-frenchie-space-pending-sobaki-breed",
+    ),
+    pytest.param(
+        "Барсик Фр",
+        "available",
+        "Собаки",
+        "dog breed",
+        id="11-barsik-space-available-sobaki-dog-breed",
+    ),
+    pytest.param(
+        "Frenchie",
+        "sold",
+        "Собаки",
+        "Бродяга Бродяга",
+        id="12-frenchie-sold-sobaki-brodyaga-space",
+    ),
+    pytest.param(
+        "Барсик",
+        "sold",
+        "Собаки",
+        "breed",
+        id="13-barsik-sold-sobaki-breed",
+    ),
+    pytest.param(
+        "Барсик",
+        "available",
+        "Собаки",
+        "dog breed",
+        id="14-barsik-available-sobaki-dog-breed",
+    ),
+    pytest.param(
+        "Frenchie Fr",
+        "available",
+        "Собаки",
+        "Бродяга",
+        id="15-frenchie-space-available-sobaki-brodyaga",
+    ),
+    pytest.param(
+        "Барсик Фр",
+        "available",
+        "Собаки",
+        "Бродяга Бродяга",
+        id="16-barsik-space-available-sobaki-brodyaga-space",
+    ),
+]
+
+
+INVALID_PET_CASES = [
+    pytest.param(
+        None,
+        "available",
+        "Собаки",
+        "breed",
+        200,
+        id="01name-null",
+    ),
+    pytest.param(
+        "Frenchie",
+        "unknown",
+        "Собаки",
+        "breed",
+        200,
+        id="02status-invalid",
+    ),
+    pytest.param(
+        "Frenchie",
+        "available",
+        123,
+        "breed",
+        200,
+        id="03category-name-invalid-type",
+    ),
+    pytest.param(
+        "Frenchie",
+        "available",
+        "Собаки",
+        123,
+        200,
+        id="04tag-name-invalid-type",
+    ),
+]

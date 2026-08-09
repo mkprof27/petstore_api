@@ -2,4 +2,5 @@ pytest
 requests
 python-dotenv
 pydantic
-ааа
+faker
+allure-pytest
